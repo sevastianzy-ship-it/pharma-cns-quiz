@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang='en'>
+<head>
+  <meta charset='utf-8'>
+  <meta name='viewport' content='width=device-width,initial-scale=1'>
+  <title>Pharma CNS - Short Answer Quiz</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;max-width:900px;margin:24px auto;padding:10px}
+    .q{margin-bottom:18px;padding:12px;border-radius:8px;border:1px solid #eee;background:#fafafa}
+    label{display:block;font-weight:600;margin-bottom:6px}
+    input[type=text]{width:100%;padding:8px;border-radius:6px;border:1px solid #ccc}
+    .btn{display:inline-block;padding:10px 16px;border-radius:8px;border:0;background:#1976d2;color:#fff;cursor:pointer}
+    .results{margin-top:16px;padding:12px;border-radius:8px;border:1px dashed #1976d2;background:#f1f8ff}
+    .correct{color:green;font-weight:700} .incorrect{color:red;font-weight:700}
+    .small{font-size:0.9em;color:#555}
+  </style>
+</head>
+<body>
+  <h1>Pharma CNS — Short Answer Quiz</h1>
+  <p class='small'>Type your answers and click <strong>Submit</strong>. Grading is case-insensitive and trims spaces.</p>
+  <form id='quizForm' onsubmit='grade(event)'>
+    <div class='q' id='q1'>
+      <label for='input_q1'>medically approved use of these drugs is limited to the treatment of
+attention deficit/hyperactivity disorder (ADHD) in children,
+narcolepsy, obesity and the reversal of respiratory distress</label>
+      <input type='text' id='input_q1' name='input_q1' autocomplete='off' required>
+      <div class='feedback small' id='fb_q1'></div>
+    </div>
+    <div class='q' id='q2'>
+      <label for='input_q2'>stimulate the cerebral cortex of the brain</label>
+      <input type='text' id='input_q2' name='input_q2' autocomplete='off' required>
+      <div class='feedback small' id='fb_q2'></div>
+    </div>
+    <div class='q' id='q3'>
+      <label for='input_q3'>act on the brain stem to stimulate respiration</label>
+      <input type='text' id='input_q3' name='input_q3' autocomplete='off' required>
+      <div class='feedback small' id='fb_q3'></div>
+    </div>
+    <div class='q' id='q4'>
+      <label for='input_q4'>act to some degree on the cerebral cortex &amp; on the
+hypothalamus to suppress appetite</label>
+      <input type='text' id='input_q4' name='input_q4' autocomplete='off' required>
+      <div class='feedback small' id='fb_q4'></div>
+    </div>
+    <div class='q' id='q5'>
+      <label for='input_q5'>falling asleep during normal waking activities such as
+driving
+a car or talking with someone</label>
+      <input type='text' id='input_q5' name='input_q5' autocomplete='off' required>
+      <div class='feedback small' id='fb_q5'></div>
+    </div>
+    <div class='q' id='q6'>
+      <label for='input_q6'>a chronic neurological disorder caused by the brain’s
+inability to regulate sleep-wake cycles normally</label>
+      <input type='text' id='input_q6' name='input_q6' autocomplete='off' required>
+      <div class='feedback small' id='fb_q6'></div>
+    </div>
+    <div class='q' id='q7'>
+      <label for='input_q7'>Meaning of ADHD</label>
+      <input type='text' id='input_q7' name='input_q7' autocomplete='off' required>
+      <div class='feedback small' id='fb_q7'></div>
+    </div>
+    <div class='q' id='q8'>
+      <label for='input_q8'>might be caused by a disregulation of transmitters serotonin,
+norepinephrine &amp; dopamine</label>
+      <input type='text' id='input_q8' name='input_q8' autocomplete='off' required>
+      <div class='feedback small' id='fb_q8'></div>
+    </div>
+    <div class='q' id='q9'>
+      <label for='input_q9'>behaviors include inattentiveness, inability to concentrate,
+restlessness (fidgety), hyperactivity (excessive &amp; purposeless
+activity), inability to complete tasks &amp; impulsivity</label>
+      <input type='text' id='input_q9' name='input_q9' autocomplete='off' required>
+      <div class='feedback small' id='fb_q9'></div>
+    </div>
+    <div class='q' id='q10'>
+      <label for='input_q10'>stimulates the release of the neurotransmitters
+norepinephrine and
+dopamine from the brain and
+sympathetic nervous system</label>
+      <input type='text' id='input_q10' name='input_q10' autocomplete='off' required>
+      <div class='feedback small' id='fb_q10'></div>
+    </div>
+    <div class='q' id='q11'>
+      <label for='input_q11'>excessive use may lead to psychosis</label>
+      <input type='text' id='input_q11' name='input_q11' autocomplete='off' required>
+      <div class='feedback small' id='fb_q11'></div>
+    </div>
+    <div class='q' id='q12'>
+      <label for='input_q12'>may cause euphoria, increase alertness, xerostomia
+(oral dryness),
+insomnia, restlessness, irritability
+and weight loss.</label>
+      <input type='text' id='input_q12' name='input_q12' autocomplete='off' required>
+      <div class='feedback small' id='fb_q12'></div>
+    </div>
+    <div class='q' id='q13'>
+      <label for='input_q13'>This CNS stimulant is used to increase attention span in children with ADHD and decreases hyperactivity.</label>
+      <input type='text' id='input_q13' name='input_q13' autocomplete='off' required>
+      <div class='feedback small' id='fb_q13'></div>
+    </div>
+    <div class='q' id='q14'>
+      <label for='input_q14'>This drug is best taken 30 minutes to 1 hour before meals, usually before breakfast, and should be given in the morning or at least 6 hours before bedtime to prevent insomnia.</label>
+      <input type='text' id='input_q14' name='input_q14' autocomplete='off' required>
+      <div class='feedback small' id='fb_q14'></div>
+    </div>
+    <div class='q' id='q15'>
+      <label for='input_q15'>This CNS stimulant may cause growth retardation; therefore, monitoring growth and development is essential during therapy.</label>
+      <input type='text' id='input_q15' name='input_q15' autocomplete='off' required>
+      <div class='feedback small' id='fb_q15'></div>
+    </div>
+    <div class='q' id='q16'>
+      <label for='input_q16'>This amphetamine-like drug is used for narcolepsy, ADHD, and obesity. It may cause euphoria, confusion, anorexia, abdominal pain, weight loss, growth suppression, palpitations, tachycardia, hypertension, and erectile dysfunction.</label>
+      <input type='text' id='input_q16' name='input_q16' autocomplete='off' required>
+      <div class='feedback small' id='fb_q16'></div>
+    </div>
+    <div class='q' id='q17'>
+      <label for='input_q17'>This CNS stimulant is used for narcolepsy, ADHD, shift work sleep disorder, and sleep apnea. Adverse effects include headache, dizziness, anxiety, anorexia, dry mouth, insomnia, rhinitis, and back pain.</label>
+      <input type='text' id='input_q17' name='input_q17' autocomplete='off' required>
+      <div class='feedback small' id='fb_q17'></div>
+    </div>
+    <div class='q' id='q18'>
+      <label for='input_q18'>This drug is used for ADHD and may cause dizziness, restlessness, anxiety, anorexia, nausea, dry mouth, abdominal pain, and nasal congestion. It may cause sudden death in patients with structural cardiac abnormalities.</label>
+      <input type='text' id='input_q18' name='input_q18' autocomplete='off' required>
+      <div class='feedback small' id='fb_q18'></div>
+    </div>
+    <div class='q' id='q19'>
+      <label for='input_q19'>This drug, a dopamine-3 receptor antagonist, is indicated for excessive daytime sleepiness associated with narcolepsy. It may cause headache, anxiety, nausea, infection, and musculoskeletal pain.</label>
+      <input type='text' id='input_q19' name='input_q19' autocomplete='off' required>
+      <div class='feedback small' id='fb_q19'></div>
+    </div>
+    <div class='q' id='q20'>
+      <label for='input_q20'>These CNS stimulants act mainly on the brainstem, spinal cord, and cerebral cortex. Their primary use is to stimulate respiration. Side effects include restlessness, tremors, palpitations, tachycardia, insomnia, GI irritation, and urinary frequency.</label>
+      <input type='text' id='input_q20' name='input_q20' autocomplete='off' required>
+      <div class='feedback small' id='fb_q20'></div>
+    </div>
+    <div class='q' id='q21'>
+      <label for='input_q21'>These drugs act on the hypothalamic and limbic regions of the brain to suppress appetite. Long-term use may cause euphoria, restlessness, palpitations, tachycardia, erectile dysfunction, and hypertension. They are contraindicated in patients with hypertension, hyperthyroidism, glaucoma, within 14 days of MAOI therapy, and in children below 12 years old.</label>
+      <input type='text' id='input_q21' name='input_q21' autocomplete='off' required>
+      <div class='feedback small' id='fb_q21'></div>
+    </div>
+    <div class='q' id='q22'>
+      <label for='input_q22'>This drug is used for short-term (8–12 weeks) treatment of obesity. Side effects include dizziness, restlessness, headache, insomnia, dry mouth, and dysgeusia.</label>
+      <input type='text' id='input_q22' name='input_q22' autocomplete='off' required>
+      <div class='feedback small' id='fb_q22'></div>
+    </div>
+    <div class='q' id='q23'>
+      <label for='input_q23'>This combination drug is used for short-term management of obesity. Adverse effects include headache, dizziness, insomnia, vomiting, suicidal ideation, hypertension, and erectile dysfunction.</label>
+      <input type='text' id='input_q23' name='input_q23' autocomplete='off' required>
+      <div class='feedback small' id='fb_q23'></div>
+    </div>
+    <div class='q' id='q24'>
+      <label for='input_q24'>A methylxanthine used for neonatal apnea and mental alertness. Side effects include headache, insomnia, nausea, tachycardia, palpitations, and urinary frequency.</label>
+      <input type='text' id='input_q24' name='input_q24' autocomplete='off' required>
+      <div class='feedback small' id='fb_q24'></div>
+    </div>
+    <div class='q' id='q25'>
+      <label for='input_q25'>This drug is used for airway obstruction and bronchospasm prophylaxis. Side effects include headache, insomnia, vomiting, seizures, dysrhythmia, hypokalemia, hypercalcemia, and tachycardia.</label>
+      <input type='text' id='input_q25' name='input_q25' autocomplete='off' required>
+      <div class='feedback small' id='fb_q25'></div>
+    </div>
+    <div class='q' id='q26'>
+      <label for='input_q26'>These drugs cause varying degrees of depression (reduction in functional activity) within the CNS. Their broad classifications include sedative-hypnotics, general &amp; local anesthetics, analgesics, anticonvulsants, antipsychotics, and antidepressants.</label>
+      <input type='text' id='input_q26' name='input_q26' autocomplete='off' required>
+      <div class='feedback small' id='fb_q26'></div>
+    </div>
+    <div class='q' id='q27'>
+      <label for='input_q27'>Broad Classifications of CNS Depressants</label>
+      <input type='text' id='input_q27' name='input_q27' autocomplete='off' required>
+      <div class='feedback small' id='fb_q27'></div>
+    </div>
+    <div class='q' id='q28'>
+      <label for='input_q28'>This class of CNS depressants is commonly ordered for the treatment of sleep disorders.</label>
+      <input type='text' id='input_q28' name='input_q28' autocomplete='off' required>
+      <div class='feedback small' id='fb_q28'></div>
+    </div>
+    <div class='q' id='q29'>
+      <label for='input_q29'>The mildest form of CNS depression that diminishes physical and mental responses at lower dosages but does not affect consciousness.</label>
+      <input type='text' id='input_q29' name='input_q29' autocomplete='off' required>
+      <div class='feedback small' id='fb_q29'></div>
+    </div>
+    <div class='q' id='q30'>
+      <label for='input_q30'>Abrupt discontinuation of high-dose hypnotics can cause these withdrawal symptoms: trembling, muscle pain, hunger or loss of appetite, fatigue, sweating, irritability, depression, anxiety, nausea, vomiting, confusion, paranoia, seizures, and dilated pupils.</label>
+      <input type='text' id='input_q30' name='input_q30' autocomplete='off' required>
+      <div class='feedback small' id='fb_q30'></div>
+    </div>
+    <div class='q' id='q31'>
+      <label for='input_q31'>An increased dose of sedatives can cause this effect, which is a form of natural sleep.</label>
+      <input type='text' id='input_q31' name='input_q31' autocomplete='off' required>
+      <div class='feedback small' id='fb_q31'></div>
+    </div>
+    <div class='q' id='q32'>
+      <label for='input_q32'>This type of hypnotic is useful in achieving sleep and allows the client to awaken early in the morning without lingering side effects.</label>
+      <input type='text' id='input_q32' name='input_q32' autocomplete='off' required>
+      <div class='feedback small' id='fb_q32'></div>
+    </div>
+    <div class='q' id='q33'>
+      <label for='input_q33'>This type of hypnotic is useful for sustaining sleep, but the client may experience residual drowsiness or a “hangover” in the morning.</label>
+      <input type='text' id='input_q33' name='input_q33' autocomplete='off' required>
+      <div class='feedback small' id='fb_q33'></div>
+    </div>
+    <div class='q' id='q34'>
+      <label for='input_q34'>These are one of the categories of sedative-hypnotics, known for their potential for dependence and tolerance, and are generally not used long-term.</label>
+      <input type='text' id='input_q34' name='input_q34' autocomplete='off' required>
+      <div class='feedback small' id='fb_q34'></div>
+    </div>
+    <div class='q' id='q35'>
+      <label for='input_q35'>These sedative-hypnotics are commonly prescribed for anxiety and insomnia; they enhance the effect of GABA and are safer than barbiturates.</label>
+      <input type='text' id='input_q35' name='input_q35' autocomplete='off' required>
+      <div class='feedback small' id='fb_q35'></div>
+    </div>
+    <div class='q' id='q36'>
+      <label for='input_q36'>This category of sedative-hypnotics is used for short-term treatment of insomnia, producing fewer side effects and less dependence than benzodiazepines.</label>
+      <input type='text' id='input_q36' name='input_q36' autocomplete='off' required>
+      <div class='feedback small' id='fb_q36'></div>
+    </div>
+    <div class='q' id='q37'>
+      <label for='input_q37'>2 types of hypnotics</label>
+      <input type='text' id='input_q37' name='input_q37' autocomplete='off' required>
+      <div class='feedback small' id='fb_q37'></div>
+    </div>
+    <div class='q' id='q38'>
+      <label for='input_q38'>Categories of sedative-hypnotics</label>
+      <input type='text' id='input_q38' name='input_q38' autocomplete='off' required>
+      <div class='feedback small' id='fb_q38'></div>
+    </div>
+    <div class='q' id='q39'>
+      <label for='input_q39'>This short-acting barbiturate is used for sedation induction and insomnia, but its effectiveness is lost within 2 weeks. Side effects include confusion, drowsiness, constipation, withdrawal, sleep-related behaviors, nightmares, and suicidal ideation.</label>
+      <input type='text' id='input_q39' name='input_q39' autocomplete='off' required>
+      <div class='feedback small' id='fb_q39'></div>
+    </div>
+    <div class='q' id='q40'>
+      <label for='input_q40'>This intermediate-acting barbiturate is used for managing anxiety, sedation induction, and insomnia. It may cause ataxia, drowsiness, sleep-related disorders, agitation, hypotension, depression, and angioedema. It is no longer accepted for use in older adults or debilitated patients with insomnia.</label>
+      <input type='text' id='input_q40' name='input_q40' autocomplete='off' required>
+      <div class='feedback small' id='fb_q40'></div>
+    </div>
+    <div class='q' id='q41'>
+      <label for='input_q41'>This long-acting barbiturate is used for seizure control, sedation induction, and insomnia. Adverse effects include ataxia, depression, bradycardia, hypotension, dizziness, confusion, drowsiness, and impaired judgment. Respiratory depression must be monitored.</label>
+      <input type='text' id='input_q41' name='input_q41' autocomplete='off' required>
+      <div class='feedback small' id='fb_q41'></div>
+    </div>
+    <div class='q' id='q42'>
+      <label for='input_q42'>This class of CNS depressants is also called minor tranquilizers or anxiolytics, commonly prescribed as antianxiety agents.</label>
+      <input type='text' id='input_q42' name='input_q42' autocomplete='off' required>
+      <div class='feedback small' id='fb_q42'></div>
+    </div>
+    <div class='q' id='q43'>
+      <label for='input_q43'>Examples of this drug class include flurazepam, estazolam, quazepam, diazepam, clonazepam, alprazolam, lorazepam, and temazepam.</label>
+      <input type='text' id='input_q43' name='input_q43' autocomplete='off' required>
+      <div class='feedback small' id='fb_q43'></div>
+    </div>
+    <div class='q' id='q44'>
+      <label for='input_q44'>Benzodiazepines are classified under which schedule of controlled substances?</label>
+      <input type='text' id='input_q44' name='input_q44' autocomplete='off' required>
+      <div class='feedback small' id='fb_q44'></div>
+    </div>
+    <div class='q' id='q45'>
+      <label for='input_q45'>These drugs can suppress stage 4 of NREM sleep, resulting in vivid dreams or nightmares, and can also delay REM sleep.</label>
+      <input type='text' id='input_q45' name='input_q45' autocomplete='off' required>
+      <div class='feedback small' id='fb_q45'></div>
+    </div>
+    <div class='q' id='q46'>
+      <label for='input_q46'>As hypnotics, benzodiazepines should not be used longer than how many weeks?</label>
+      <input type='text' id='input_q46' name='input_q46' autocomplete='off' required>
+      <div class='feedback small' id='fb_q46'></div>
+    </div>
+    <div class='q' id='q47'>
+      <label for='input_q47'>This drug is a benzodiazepine antagonist used in cases of overdose.</label>
+      <input type='text' id='input_q47' name='input_q47' autocomplete='off' required>
+      <div class='feedback small' id='fb_q47'></div>
+    </div>
+    <div class='q' id='q48'>
+      <label for='input_q48'>This benzodiazepine is used for short-term treatment of insomnia.</label>
+      <input type='text' id='input_q48' name='input_q48' autocomplete='off' required>
+      <div class='feedback small' id='fb_q48'></div>
+    </div>
+    <div class='q' id='q49'>
+      <label for='input_q49'>This drug increases sleep duration and decreases nocturnal awakening due to its hypnotic effect from CNS depression.</label>
+      <input type='text' id='input_q49' name='input_q49' autocomplete='off' required>
+      <div class='feedback small' id='fb_q49'></div>
+    </div>
+    <div class='q' id='q50'>
+      <label for='input_q50'>This drug may be taken without regard to meals, but patients should be advised against smoking, alcohol use, and abrupt withdrawal.</label>
+      <input type='text' id='input_q50' name='input_q50' autocomplete='off' required>
+      <div class='feedback small' id='fb_q50'></div>
+    </div>
+    <div class='q' id='q51'>
+      <label for='input_q51'>Side effects of this benzodiazepine include drowsiness and ataxia (lack of balance and coordination).</label>
+      <input type='text' id='input_q51' name='input_q51' autocomplete='off' required>
+      <div class='feedback small' id='fb_q51'></div>
+    </div>
+    <div class='q' id='q52'>
+      <label for='input_q52'>After discontinuation of this hypnotic, the patient may experience disturbed sleeping patterns for 1–2 nights.</label>
+      <input type='text' id='input_q52' name='input_q52' autocomplete='off' required>
+      <div class='feedback small' id='fb_q52'></div>
+    </div>
+    <div class='q' id='q53'>
+      <label for='input_q53'>Symptoms of abrupt withdrawal from long-term use of this drug include restlessness, hand tremors, muscle cramps, vomiting, and diaphoresis.</label>
+      <input type='text' id='input_q53' name='input_q53' autocomplete='off' required>
+      <div class='feedback small' id='fb_q53'></div>
+    </div>
+    <div class='q' id='q54'>
+      <label for='input_q54'>The antidote for overdose of this benzodiazepine is ____.</label>
+      <input type='text' id='input_q54' name='input_q54' autocomplete='off' required>
+      <div class='feedback small' id='fb_q54'></div>
+    </div>
+    <div class='q' id='q55'>
+      <label for='input_q55'>This benzodiazepine is used for sedation induction and to reduce anxiety. It should not be used for more than 6 weeks. Side effects include tolerance, dizziness, drowsiness, anterograde amnesia, confusion, ataxia, edema, dependence, and withdrawal.</label>
+      <input type='text' id='input_q55' name='input_q55' autocomplete='off' required>
+      <div class='feedback small' id='fb_q55'></div>
+    </div>
+    <div class='q' id='q56'>
+      <label for='input_q56'>This benzodiazepine is used for the management of insomnia and should not be used longer than 7–10 weeks at a time to avoid tolerance. Avoid alcohol and smoking when taking this drug. Side effects include tolerance, drowsiness, ataxia, confusion, visual impairment, tachycardia, depression, and anterograde amnesia.</label>
+      <input type='text' id='input_q56' name='input_q56' autocomplete='off' required>
+      <div class='feedback small' id='fb_q56'></div>
+    </div>
+    <div class='q' id='q57'>
+      <label for='input_q57'>This nonbenzodiazepine is used for ultrashort-term treatment of insomnia. Side effects include headache, dizziness, drowsiness, abdominal pain, and sleep-related disorders.</label>
+      <input type='text' id='input_q57' name='input_q57' autocomplete='off' required>
+      <div class='feedback small' id='fb_q57'></div>
+    </div>
+    <div class='q' id='q58'>
+      <label for='input_q58'>This opioid agonist is used for general anesthesia induction and sedation maintenance. It should be used cautiously in patients with head trauma or liver dysfunction. Side effects include dizziness, confusion, dysrhythmias, respiratory depression, hypotension or hypertension, and chest wall rigidity.</label>
+      <input type='text' id='input_q58' name='input_q58' autocomplete='off' required>
+      <div class='feedback small' id='fb_q58'></div>
+    </div>
+    <div class='q' id='q59'>
+      <label for='input_q59'>This opioid agonist is used for general anesthesia maintenance and for moderate to severe pain. Adverse effects include dizziness, pruritus, confusion, chest wall rigidity, bradycardia, and dysrhythmia.</label>
+      <input type='text' id='input_q59' name='input_q59' autocomplete='off' required>
+      <div class='feedback small' id='fb_q59'></div>
+    </div>
+    <div class='q' id='q60'>
+      <label for='input_q60'>This drug is a nonbenzodiazepine that differs in chemical structure from benzodiazepines and is used for short-term treatment of insomnia.</label>
+      <input type='text' id='input_q60' name='input_q60' autocomplete='off' required>
+      <div class='feedback small' id='fb_q60'></div>
+    </div>
+    <div class='q' id='q61'>
+      <label for='input_q61'>This sedative-hypnotic selectively targets melatonin receptors to regulate circadian rhythms and is the only major agent approved for treating chronic insomnia.</label>
+      <input type='text' id='input_q61' name='input_q61' autocomplete='off' required>
+      <div class='feedback small' id='fb_q61'></div>
+    </div>
+    <div class='q' id='q62'>
+      <label for='input_q62'>This drug is the newest category of sedative-hypnotics, acts as a melatonin agonist for sleep disorders, and is not classified as a controlled substance.</label>
+      <input type='text' id='input_q62' name='input_q62' autocomplete='off' required>
+      <div class='feedback small' id='fb_q62'></div>
+    </div>
+    <div class='q' id='q63'>
+      <label for='input_q63'>This nonbenzodiazepine sedative is used to promote adequate sleep and is best taken 30 minutes to 1 hour before bedtime.</label>
+      <input type='text' id='input_q63' name='input_q63' autocomplete='off' required>
+      <div class='feedback small' id='fb_q63'></div>
+    </div>
+    <div class='q' id='q64'>
+      <label for='input_q64'>This drug should not be taken long-term for insomnia management. Side effects include drowsiness, blurred vision, lethargy, headache, and palpitations.</label>
+      <input type='text' id='input_q64' name='input_q64' autocomplete='off' required>
+      <div class='feedback small' id='fb_q64'></div>
+    </div>
+    <div class='q' id='q65'>
+      <label for='input_q65'>Adverse effects of this sedative include leukopenia and granulocytopenia (low WBC count). Life-threatening effects include pulmonary edema and renal failure.</label>
+      <input type='text' id='input_q65' name='input_q65' autocomplete='off' required>
+      <div class='feedback small' id='fb_q65'></div>
+    </div>
+    <div class='q' id='q66'>
+      <label for='input_q66'>Patient teaching for this hypnotic includes avoiding driving, avoiding alcohol, taking small frequent feedings, and knowing that activated charcoal is the treatment for overdose.</label>
+      <input type='text' id='input_q66' name='input_q66' autocomplete='off' required>
+      <div class='feedback small' id='fb_q66'></div>
+    </div>
+    <div class='q' id='q67'>
+      <label for='input_q67'>When taking this drug, monitoring of which liver function tests (LFTs) is important?</label>
+      <input type='text' id='input_q67' name='input_q67' autocomplete='off' required>
+      <div class='feedback small' id='fb_q67'></div>
+    </div>
+    <div class='q' id='q68'>
+      <label for='input_q68'>This nonbenzodiazepine hypnotic is used for the treatment of insomnia.</label>
+      <input type='text' id='input_q68' name='input_q68' autocomplete='off' required>
+      <div class='feedback small' id='fb_q68'></div>
+    </div>
+    <div class='q' id='q69'>
+      <label for='input_q69'>This drug increases sleep duration and decreases nocturnal awakening due to its hypnotic effect from CNS depression.</label>
+      <input type='text' id='input_q69' name='input_q69' autocomplete='off' required>
+      <div class='feedback small' id='fb_q69'></div>
+    </div>
+    <div class='q' id='q70'>
+      <label for='input_q70'>This sedative-hypnotic should be administered immediately before bedtime, and patients must allow at least 8 hours for sleep before daily activity.</label>
+      <input type='text' id='input_q70' name='input_q70' autocomplete='off' required>
+      <div class='feedback small' id='fb_q70'></div>
+    </div>
+    <div class='q' id='q71'>
+      <label for='input_q71'>This insomnia drug should not be taken with or immediately following a high-fat or heavy meal. Patients should also avoid alcohol.</label>
+      <input type='text' id='input_q71' name='input_q71' autocomplete='off' required>
+      <div class='feedback small' id='fb_q71'></div>
+    </div>
+    <div class='q' id='q72'>
+      <label for='input_q72'>Side effects of this sedative include unpleasant taste and headache. Patients should report worsening insomnia that persists beyond 7–10 days, as well as abnormal thoughts, behavior changes, memory loss, or anxiety.</label>
+      <input type='text' id='input_q72' name='input_q72' autocomplete='off' required>
+      <div class='feedback small' id='fb_q72'></div>
+    </div>
+    <div class='q' id='q73'>
+      <label for='input_q73'>Drugs used to prevent pain during surgery and other medical procedures.</label>
+      <input type='text' id='input_q73' name='input_q73' autocomplete='off' required>
+      <div class='feedback small' id='fb_q73'></div>
+    </div>
+    <div class='q' id='q74'>
+      <label for='input_q74'>This type of anesthetic depresses the CNS, alleviates pain, and causes loss of consciousness.</label>
+      <input type='text' id='input_q74' name='input_q74' autocomplete='off' required>
+      <div class='feedback small' id='fb_q74'></div>
+    </div>
+    <div class='q' id='q75'>
+      <label for='input_q75'>This approach uses a combination of hypnotics, narcotics, short-acting barbiturates, inhaled gas, and muscle relaxants to reduce adverse effects.</label>
+      <input type='text' id='input_q75' name='input_q75' autocomplete='off' required>
+      <div class='feedback small' id='fb_q75'></div>
+    </div>
+    <div class='q' id='q76'>
+      <label for='input_q76'>Known as “laughing gas,” this was the first anesthetic discovered in 1800.</label>
+      <input type='text' id='input_q76' name='input_q76' autocomplete='off' required>
+      <div class='feedback small' id='fb_q76'></div>
+    </div>
+    <div class='q' id='q77'>
+      <label for='input_q77'>This type of anesthesia is administered as gases or volatile liquids to maintain general anesthesia.</label>
+      <input type='text' id='input_q77' name='input_q77' autocomplete='off' required>
+      <div class='feedback small' id='fb_q77'></div>
+    </div>
+    <div class='q' id='q78'>
+      <label for='input_q78'>Given intravenously, these anesthetics are used for induction, have rapid onset, and short duration.</label>
+      <input type='text' id='input_q78' name='input_q78' autocomplete='off' required>
+      <div class='feedback small' id='fb_q78'></div>
+    </div>
+    <div class='q' id='q79'>
+      <label for='input_q79'>Give two examples of intravenous anesthetics.</label>
+      <input type='text' id='input_q79' name='input_q79' autocomplete='off' required>
+      <div class='feedback small' id='fb_q79'></div>
+    </div>
+    <div class='q' id='q80'>
+      <label for='input_q80'>This type of anesthetic blocks pain at the local site but allows consciousness to be maintained.</label>
+      <input type='text' id='input_q80' name='input_q80' autocomplete='off' required>
+      <div class='feedback small' id='fb_q80'></div>
+    </div>
+    <div class='q' id='q81'>
+      <label for='input_q81'>A short-acting local anesthetic lasting ½ to 1 hour.</label>
+      <input type='text' id='input_q81' name='input_q81' autocomplete='off' required>
+      <div class='feedback small' id='fb_q81'></div>
+    </div>
+    <div class='q' id='q82'>
+      <label for='input_q82'>A moderate-acting local anesthetic lasting 1 to 3 hours.</label>
+      <input type='text' id='input_q82' name='input_q82' autocomplete='off' required>
+      <div class='feedback small' id='fb_q82'></div>
+    </div>
+    <div class='q' id='q83'>
+      <label for='input_q83'>A long-acting local anesthetic lasting 3 to 10 hours.</label>
+      <input type='text' id='input_q83' name='input_q83' autocomplete='off' required>
+      <div class='feedback small' id='fb_q83'></div>
+    </div>
+    <div class='q' id='q84'>
+      <label for='input_q84'>This category of anesthetics is applied directly to mucous membranes, skin surfaces, or burns to decrease sensitivity of nerve endings.</label>
+      <input type='text' id='input_q84' name='input_q84' autocomplete='off' required>
+      <div class='feedback small' id='fb_q84'></div>
+    </div>
+    <div class='q' id='q85'>
+      <label for='input_q85'>Give 2 examples of topical anesthetics.</label>
+      <input type='text' id='input_q85' name='input_q85' autocomplete='off' required>
+      <div class='feedback small' id='fb_q85'></div>
+    </div>
+    <div class='q' id='q86'>
+      <label for='input_q86'>Local anesthetic injected into the subarachnoid space at L3–L4.</label>
+      <input type='text' id='input_q86' name='input_q86' autocomplete='off' required>
+      <div class='feedback small' id='fb_q86'></div>
+    </div>
+    <div class='q' id='q87'>
+      <label for='input_q87'>A block where the anesthetic penetrates the subarachnoid membrane.</label>
+      <input type='text' id='input_q87' name='input_q87' autocomplete='off' required>
+      <div class='feedback small' id='fb_q87'></div>
+    </div>
+    <div class='q' id='q88'>
+      <label for='input_q88'>A block where the anesthetic is placed in the outer covering of the spinal cord (dura mater).</label>
+      <input type='text' id='input_q88' name='input_q88' autocomplete='off' required>
+      <div class='feedback small' id='fb_q88'></div>
+    </div>
+    <div class='q' id='q89'>
+      <label for='input_q89'>A type of epidural block where anesthetic is administered into the sacral hiatus.</label>
+      <input type='text' id='input_q89' name='input_q89' autocomplete='off' required>
+      <div class='feedback small' id='fb_q89'></div>
+    </div>
+    <div class='q' id='q90'>
+      <label for='input_q90'>A block at the lower end of the spinal column used to anesthetize the perineal area.</label>
+      <input type='text' id='input_q90' name='input_q90' autocomplete='off' required>
+      <div class='feedback small' id='fb_q90'></div>
+    </div>
+    <div class='q' id='q91'>
+      <label for='input_q91'>In which stage of anesthesia does loss of consciousness occur but hallucinations may be present?</label>
+      <input type='text' id='input_q91' name='input_q91' autocomplete='off' required>
+      <div class='feedback small' id='fb_q91'></div>
+    </div>
+    <div class='q' id='q92'>
+      <label for='input_q92'>Which stage is characterized by confusion, excitement, and delirium, but lasts only a short induction time?</label>
+      <input type='text' id='input_q92' name='input_q92' autocomplete='off' required>
+      <div class='feedback small' id='fb_q92'></div>
+    </div>
+    <div class='q' id='q93'>
+      <label for='input_q93'>During which stage are surgical procedures performed?</label>
+      <input type='text' id='input_q93' name='input_q93' autocomplete='off' required>
+      <div class='feedback small' id='fb_q93'></div>
+    </div>
+    <div class='q' id='q94'>
+      <label for='input_q94'>What stage is considered toxic, where respiration and circulation are lost?</label>
+      <input type='text' id='input_q94' name='input_q94' autocomplete='off' required>
+      <div class='feedback small' id='fb_q94'></div>
+    </div>
+    <div class='q' id='q95'>
+      <label for='input_q95'>This inhalation anesthetic is contraindicated in obstetrics and may decrease blood pressure.</label>
+      <input type='text' id='input_q95' name='input_q95' autocomplete='off' required>
+      <div class='feedback small' id='fb_q95'></div>
+    </div>
+    <div class='q' id='q96'>
+      <label for='input_q96'>A commonly used inhalation anesthetic with smooth induction, rapid recovery, and minimal cardiovascular effect. Should not be used during labor.</label>
+      <input type='text' id='input_q96' name='input_q96' autocomplete='off' required>
+      <div class='feedback small' id='fb_q96'></div>
+    </div>
+    <div class='q' id='q97'>
+      <label for='input_q97'>An inhalation anesthetic used for both induction and maintenance during surgery, may be combined with nitrous oxide.</label>
+      <input type='text' id='input_q97' name='input_q97' autocomplete='off' required>
+      <div class='feedback small' id='fb_q97'></div>
+    </div>
+    <div class='q' id='q98'>
+      <label for='input_q98'>A volatile inhalation anesthetic that causes rapid recovery but may lead to hypotension and respiratory depression.</label>
+      <input type='text' id='input_q98' name='input_q98' autocomplete='off' required>
+      <div class='feedback small' id='fb_q98'></div>
+    </div>
+    <div class='q' id='q99'>
+      <label for='input_q99'>Known as “laughing gas,” this inhalation anesthetic has low potency, must be mixed with oxygen, and allows rapid recovery.</label>
+      <input type='text' id='input_q99' name='input_q99' autocomplete='off' required>
+      <div class='feedback small' id='fb_q99'></div>
+    </div>
+    <div class='q' id='q100'>
+      <label for='input_q100'>Which IV anesthetic is used for induction but has no analgesic effect?</label>
+      <input type='text' id='input_q100' name='input_q100' autocomplete='off' required>
+      <div class='feedback small' id='fb_q100'></div>
+    </div>
+    <div class='q' id='q101'>
+      <label for='input_q101'>This benzodiazepine is used for anesthesia induction and endoscopic procedures but should be avoided in cardiopulmonary disorders.</label>
+      <input type='text' id='input_q101' name='input_q101' autocomplete='off' required>
+      <div class='feedback small' id='fb_q101'></div>
+    </div>
+    <div class='q' id='q102'>
+      <label for='input_q102'>An opioid used with general anesthesia, also as a pre-anesthetic and in diagnostic procedures; may cause hypotension and respiratory depression.</label>
+      <input type='text' id='input_q102' name='input_q102' autocomplete='off' required>
+      <div class='feedback small' id='fb_q102'></div>
+    </div>
+    <div class='q' id='q103'>
+      <label for='input_q103'>An IV anesthetic that increases salivation, BP, and HR but should be avoided in patients with psychiatric disorders.</label>
+      <input type='text' id='input_q103' name='input_q103' autocomplete='off' required>
+      <div class='feedback small' id='fb_q103'></div>
+    </div>
+    <div class='q' id='q104'>
+      <label for='input_q104'>A short-acting IV anesthetic that may cause hypotension, respiratory depression, and injection site pain.</label>
+      <input type='text' id='input_q104' name='input_q104' autocomplete='off' required>
+      <div class='feedback small' id='fb_q104'></div>
+    </div>
+    <div class='q' id='q105'>
+      <label for='input_q105'>A benzodiazepine used as a sedative, hypnotic, and anticonvulsant, commonly for anesthesia induction, endoscopic procedures, and acute repetitive seizures.</label>
+      <input type='text' id='input_q105' name='input_q105' autocomplete='off' required>
+      <div class='feedback small' id='fb_q105'></div>
+    </div>
+    <div class='q' id='q106'>
+      <label for='input_q106'>This drug promotes muscle relaxation, prevents convulsions, and produces conscious sedation.</label>
+      <input type='text' id='input_q106' name='input_q106' autocomplete='off' required>
+      <div class='feedback small' id='fb_q106'></div>
+    </div>
+    <div class='q' id='q107'>
+      <label for='input_q107'>Patients taking this drug should avoid alcohol, grapefruit juice, and driving due to drowsiness and confusion as side effects.</label>
+      <input type='text' id='input_q107' name='input_q107' autocomplete='off' required>
+      <div class='feedback small' id='fb_q107'></div>
+    </div>
+    <div class='q' id='q108'>
+      <label for='input_q108'>Prolonged use of this sedative-hypnotic may lead to dependence; it should not be used on a long-term basis.</label>
+      <input type='text' id='input_q108' name='input_q108' autocomplete='off' required>
+      <div class='feedback small' id='fb_q108'></div>
+    </div>
+    <div class='q' id='q109'>
+      <label for='input_q109'>A short-acting anesthetic with onset of 6–12 minutes, used for infiltration, caudal, and epidural anesthesia.</label>
+      <input type='text' id='input_q109' name='input_q109' autocomplete='off' required>
+      <div class='feedback small' id='fb_q109'></div>
+    </div>
+    <div class='q' id='q110'>
+      <label for='input_q110'>A moderate-acting anesthetic used for nerve block, infiltration, and spinal anesthesia; also useful in treating cardiac dysrhythmias.</label>
+      <input type='text' id='input_q110' name='input_q110' autocomplete='off' required>
+      <div class='feedback small' id='fb_q110'></div>
+    </div>
+    <div class='q' id='q111'>
+      <label for='input_q111'>A moderate-acting anesthetic used for peripheral nerve block, infiltration, caudal, and epidural anesthesia.</label>
+      <input type='text' id='input_q111' name='input_q111' autocomplete='off' required>
+      <div class='feedback small' id='fb_q111'></div>
+    </div>
+    <div class='q' id='q112'>
+      <label for='input_q112'>A long-acting anesthetic (3–10 hr) used for peripheral nerve block, infiltration, caudal, and epidural anesthesia.</label>
+      <input type='text' id='input_q112' name='input_q112' autocomplete='off' required>
+      <div class='feedback small' id='fb_q112'></div>
+    </div>
+    <div class='q' id='q113'>
+      <label for='input_q113'>A long-acting topical anesthetic only.</label>
+      <input type='text' id='input_q113' name='input_q113' autocomplete='off' required>
+      <div class='feedback small' id='fb_q113'></div>
+    </div>
+    <div class='q' id='q114'>
+      <label for='input_q114'>A long-acting anesthetic used for spinal anesthesia (high &amp; low saddle), also applied locally to the eye (cornea), nose &amp; throat (bronchoscopy), and skin for pruritus.</label>
+      <input type='text' id='input_q114' name='input_q114' autocomplete='off' required>
+      <div class='feedback small' id='fb_q114'></div>
+    </div>
+    <div class='q' id='q115'>
+      <label for='input_q115'>These CNS depressant drugs stabilize nerve cell membranes and suppress abnormal electrical impulses in the cerebral cortex to control seizures.</label>
+      <input type='text' id='input_q115' name='input_q115' autocomplete='off' required>
+      <div class='feedback small' id='fb_q115'></div>
+    </div>
+    <div class='q' id='q116'>
+      <label for='input_q116'>A seizure disorder due to abnormal electrical discharges from cerebral neurons, often involving loss of consciousness and convulsions.</label>
+      <input type='text' id='input_q116' name='input_q116' autocomplete='off' required>
+      <div class='feedback small' id='fb_q116'></div>
+    </div>
+    <div class='q' id='q117'>
+      <label for='input_q117'>Give three possible causes of epilepsy.</label>
+      <input type='text' id='input_q117' name='input_q117' autocomplete='off' required>
+      <div class='feedback small' id='fb_q117'></div>
+    </div>
+    <div class='q' id='q118'>
+      <label for='input_q118'>This anticonvulsant is used for the prevention of seizures.</label>
+      <input type='text' id='input_q118' name='input_q118' autocomplete='off' required>
+      <div class='feedback small' id='fb_q118'></div>
+    </div>
+    <div class='q' id='q119'>
+      <label for='input_q119'>This drug causes gingival hypertrophy, so patients are advised to massage gums and practice good oral hygiene.</label>
+      <input type='text' id='input_q119' name='input_q119' autocomplete='off' required>
+      <div class='feedback small' id='fb_q119'></div>
+    </div>
+    <div class='q' id='q120'>
+      <label for='input_q120'>This drug may turn urine pink, red, or reddish-brown.</label>
+      <input type='text' id='input_q120' name='input_q120' autocomplete='off' required>
+      <div class='feedback small' id='fb_q120'></div>
+    </div>
+    <div class='q' id='q121'>
+      <label for='input_q121'>IV administration of this drug requires a normal saline flush before and after to prevent precipitation.</label>
+      <input type='text' id='input_q121' name='input_q121' autocomplete='off' required>
+      <div class='feedback small' id='fb_q121'></div>
+    </div>
+    <div class='q' id='q122'>
+      <label for='input_q122'>Abrupt discontinuation of this drug may lead to rebound seizures, so tapering is required.</label>
+      <input type='text' id='input_q122' name='input_q122' autocomplete='off' required>
+      <div class='feedback small' id='fb_q122'></div>
+    </div>
+    <div class='q' id='q123'>
+      <label for='input_q123'>This anticonvulsant is also used for bipolar disorder I, but can cause Stevens-Johnson Syndrome.</label>
+      <input type='text' id='input_q123' name='input_q123' autocomplete='off' required>
+      <div class='feedback small' id='fb_q123'></div>
+    </div>
+    <div class='q' id='q124'>
+      <label for='input_q124'>This drug requires CBC monitoring due to risk of myelosuppression; urine may turn pink to brown.</label>
+      <input type='text' id='input_q124' name='input_q124' autocomplete='off' required>
+      <div class='feedback small' id='fb_q124'></div>
+    </div>
+    <div class='q' id='q125'>
+      <label for='input_q125'>This anticonvulsant may cause kidney stones, so patients are advised to increase fluid intake.</label>
+      <input type='text' id='input_q125' name='input_q125' autocomplete='off' required>
+      <div class='feedback small' id='fb_q125'></div>
+    </div>
+    <div class='q' id='q126'>
+      <label for='input_q126'>This barbiturate is used for tonic-clonic, myoclonic, and partial seizures, but also for status epilepticus.</label>
+      <input type='text' id='input_q126' name='input_q126' autocomplete='off' required>
+      <div class='feedback small' id='fb_q126'></div>
+    </div>
+    <div class='q' id='q127'>
+      <label for='input_q127'>This benzodiazepine is effective for absence and myoclonic seizures, but may cause dependence, depression, and respiratory depression.</label>
+      <input type='text' id='input_q127' name='input_q127' autocomplete='off' required>
+      <div class='feedback small' id='fb_q127'></div>
+    </div>
+    <div class='q' id='q128'>
+      <label for='input_q128'>Drug of choice for status epilepticus; also used in alcohol withdrawal and muscle spasms.</label>
+      <input type='text' id='input_q128' name='input_q128' autocomplete='off' required>
+      <div class='feedback small' id='fb_q128'></div>
+    </div>
+    <div class='q' id='q129'>
+      <label for='input_q129'>This benzodiazepine is used for status epilepticus, anxiety, insomnia, and sedation induction, but may cause memory impairment.</label>
+      <input type='text' id='input_q129' name='input_q129' autocomplete='off' required>
+      <div class='feedback small' id='fb_q129'></div>
+    </div>
+    <div class='q' id='q130'>
+      <label for='input_q130'>This anticonvulsant is for partial seizures, but may cause rhinitis, infection, dizziness, and visual impairment.</label>
+      <input type='text' id='input_q130' name='input_q130' autocomplete='off' required>
+      <div class='feedback small' id='fb_q130'></div>
+    </div>
+    <div class='q' id='q131'>
+      <label for='input_q131'>This drug is specifically indicated for absence seizures, but may cause headache, nightmares, and nausea/vomiting.</label>
+      <input type='text' id='input_q131' name='input_q131' autocomplete='off' required>
+      <div class='feedback small' id='fb_q131'></div>
+    </div>
+    <div class='q' id='q132'>
+      <label for='input_q132'>This broad-spectrum anticonvulsant is also used for migraine prophylaxis and bipolar disorder.</label>
+      <input type='text' id='input_q132' name='input_q132' autocomplete='off' required>
+      <div class='feedback small' id='fb_q132'></div>
+    </div>
+    <div class='q' id='q133'>
+      <label for='input_q133'>This drug treats absence seizures and altitude sickness, but patients should maintain hydration to prevent renal impairment and crystalluria.</label>
+      <input type='text' id='input_q133' name='input_q133' autocomplete='off' required>
+      <div class='feedback small' id='fb_q133'></div>
+    </div>
+    <div class='q' id='q134'>
+      <label for='input_q134'>This drug for partial seizures may cause euphoria, diarrhea, and infection.</label>
+      <input type='text' id='input_q134' name='input_q134' autocomplete='off' required>
+      <div class='feedback small' id='fb_q134'></div>
+    </div>
+    <div class='q' id='q135'>
+      <label for='input_q135'>This drug may cause nystagmus and irritability, and is also indicated for Lennox-Gastaut syndrome and migraine prophylaxis.</label>
+      <input type='text' id='input_q135' name='input_q135' autocomplete='off' required>
+      <div class='feedback small' id='fb_q135'></div>
+    </div>
+    <div class='q' id='q136'>
+      <label for='input_q136'>This drug is used for neuropathic pain, fibromyalgia, and partial seizures, but may cause peripheral edema and xerostomia.</label>
+      <input type='text' id='input_q136' name='input_q136' autocomplete='off' required>
+      <div class='feedback small' id='fb_q136'></div>
+    </div>
+    <div class='q' id='q137'>
+      <label for='input_q137'>This anticonvulsant is indicated for Lennox-Gastaut syndrome and partial seizures, but may cause anxiety, paresthesia, and dyspepsia.</label>
+      <input type='text' id='input_q137' name='input_q137' autocomplete='off' required>
+      <div class='feedback small' id='fb_q137'></div>
+    </div>
+    <button class='btn' type='submit'>Submit</button>
+    <button class='btn' type='button' onclick='resetForm()' style='background:#777;margin-left:8px'>Reset</button>
+  </form>
+  <div id='results' class='results' style='display:none'></div>
+<script>
+const answers = {"q1": {"answer": "CNS Stimulants", "points": 1}, "q2": {"answer": "Amphetamines", "points": 1}, "q3": {"answer": "Analeptics", "points": 1}, "q4": {"answer": "Anorexiants", "points": 1}, "q5": {"answer": "NARCOLEPSY", "points": 1}, "q6": {"answer": "NARCOLEPSY", "points": 1}, "q7": {"answer": "Attention Deficit/Hyperactivity Disorder", "points": 1}, "q8": {"answer": "Attention Deficit/Hyperactivity Disorder", "points": 1}, "q9": {"answer": "Attention Deficit/Hyperactivity Disorder", "points": 1}, "q10": {"answer": "Amphetamines", "points": 1}, "q11": {"answer": "Amphetamines", "points": 1}, "q12": {"answer": "Amphetamines", "points": 1}, "q13": {"answer": "Methylphenidate", "points": 1}, "q14": {"answer": "Methylphenidate", "points": 1}, "q15": {"answer": "Methylphenidate", "points": 1}, "q16": {"answer": "Dextroamphetamine sulfate", "points": 1}, "q17": {"answer": "Modafinil", "points": 1}, "q18": {"answer": "Dexmethylphenidate HCl", "points": 1}, "q19": {"answer": "Pitolisant", "points": 1}, "q20": {"answer": "Analeptics", "points": 1}, "q21": {"answer": "Anorexiants", "points": 1}, "q22": {"answer": "Benzphetamine HCl", "points": 1}, "q23": {"answer": "Naltrexone HCl / Bupropion HCl", "points": 1}, "q24": {"answer": "Caffeine citrate", "points": 1}, "q25": {"answer": "Theophylline", "points": 1}, "q26": {"answer": "CNS Depressants", "points": 1}, "q27": {"answer": "Sedative-Hypnotics\nGeneral & Local Anesthetics\nAnalgesics\nAnticonvulsants\nAntipsychotics\nAntidepressants", "points": 1}, "q28": {"answer": "Sedative-Hypnotics", "points": 1}, "q29": {"answer": "Sedation", "points": 1}, "q30": {"answer": "Withdrawal symptoms from hypnotics", "points": 1}, "q31": {"answer": "Hypnotic effect", "points": 1}, "q32": {"answer": "Short-Acting Hypnotics", "points": 1}, "q33": {"answer": "Intermediate-Acting Hypnotics", "points": 1}, "q34": {"answer": "Barbiturates", "points": 1}, "q35": {"answer": "Benzodiazepines", "points": 1}, "q36": {"answer": "Nonbenzodiazepines", "points": 1}, "q37": {"answer": "Short-Acting Hypnotics, Intermediate Acting Hypnotics", "points": 1}, "q38": {"answer": "barbiturates\nbenzodiazepines\nnonbenzodizepines", "points": 1}, "q39": {"answer": "Secobarbital Sodium", "points": 1}, "q40": {"answer": "Butabarbital Sodium", "points": 1}, "q41": {"answer": "Phenobarbital", "points": 1}, "q42": {"answer": "Benzodiazepines", "points": 1}, "q43": {"answer": "Benzodiazepines", "points": 1}, "q44": {"answer": "Schedule IV", "points": 1}, "q45": {"answer": "Benzodiazepines", "points": 1}, "q46": {"answer": "3\u20134 weeks", "points": 1}, "q47": {"answer": "Flumazenil", "points": 1}, "q48": {"answer": "Flurazepam", "points": 1}, "q49": {"answer": "Flurazepam", "points": 1}, "q50": {"answer": "Flurazepam", "points": 1}, "q51": {"answer": "Flurazepam", "points": 1}, "q52": {"answer": "Flurazepam", "points": 1}, "q53": {"answer": "Flurazepam", "points": 1}, "q54": {"answer": "Flumazenil", "points": 1}, "q55": {"answer": "Lorazepam", "points": 1}, "q56": {"answer": "Triazolam", "points": 1}, "q57": {"answer": "Zaleplon", "points": 1}, "q58": {"answer": "Alfentanil", "points": 1}, "q59": {"answer": "Remifentanil", "points": 1}, "q60": {"answer": "Zolpidem (Ambien)", "points": 1}, "q61": {"answer": "Ramelteon", "points": 1}, "q62": {"answer": "Ramelteon", "points": 1}, "q63": {"answer": "Zolpidem", "points": 1}, "q64": {"answer": "Zolpidem", "points": 1}, "q65": {"answer": "Zolpidem", "points": 1}, "q66": {"answer": "Zolpidem", "points": 1}, "q67": {"answer": "ALT and AST", "points": 1}, "q68": {"answer": "Eszopiclone (Lunesta)", "points": 1}, "q69": {"answer": "Eszopiclone (Lunesta)", "points": 1}, "q70": {"answer": "Eszopiclone (Lunesta)", "points": 1}, "q71": {"answer": "Eszopiclone (Lunesta)", "points": 1}, "q72": {"answer": "Eszopiclone (Lunesta)", "points": 1}, "q73": {"answer": "ANESTHETICS", "points": 1}, "q74": {"answer": "General Anesthetic", "points": 1}, "q75": {"answer": "Balanced Anesthesia", "points": 1}, "q76": {"answer": "Nitrous Oxide", "points": 1}, "q77": {"answer": "Inhalation Anesthetics", "points": 1}, "q78": {"answer": "Intravenous Anesthetics", "points": 1}, "q79": {"answer": "Droperidol (Innovar), Ketamine hydrochloride (Ketalar)", "points": 1}, "q80": {"answer": "Local Anesthetic", "points": 1}, "q81": {"answer": "Procaine hydrochloride (Novocain)", "points": 1}, "q82": {"answer": "Lidocaine hydrochloride (Xylocaine)", "points": 1}, "q83": {"answer": "Etidocaine (Duranest)", "points": 1}, "q84": {"answer": "Topical Anesthetics", "points": 1}, "q85": {"answer": "Xylocaine Gel, Lidoderm, Lidocaine", "points": 1}, "q86": {"answer": "Spinal Anesthesia", "points": 1}, "q87": {"answer": "Spinal Block", "points": 1}, "q88": {"answer": "Epidural Block", "points": 1}, "q89": {"answer": "Caudal Block", "points": 1}, "q90": {"answer": "Saddle Block", "points": 1}, "q91": {"answer": "Stage 1 \u2013 Analgesia (Induction Stage)", "points": 1}, "q92": {"answer": "Stage 2 \u2013 Excitement/Delirium", "points": 1}, "q93": {"answer": "Stage 3 \u2013 Surgical Anesthesia", "points": 1}, "q94": {"answer": "Stage 4 \u2013 Medullary Paralysis", "points": 1}, "q95": {"answer": "Halothane", "points": 1}, "q96": {"answer": "Isoflurane", "points": 1}, "q97": {"answer": "Sevoflurane", "points": 1}, "q98": {"answer": "Desflurane", "points": 1}, "q99": {"answer": "Nitrous Oxide", "points": 1}, "q100": {"answer": "Diazepam", "points": 1}, "q101": {"answer": "Midazolam", "points": 1}, "q102": {"answer": "Fentanyl", "points": 1}, "q103": {"answer": "Ketamine", "points": 1}, "q104": {"answer": "Propofol", "points": 1}, "q105": {"answer": "Midazolam", "points": 1}, "q106": {"answer": "Midazolam", "points": 1}, "q107": {"answer": "Midazolam", "points": 1}, "q108": {"answer": "Midazolam", "points": 1}, "q109": {"answer": "Chloroprocaine HCl", "points": 1}, "q110": {"answer": "Lidocaine HCl", "points": 1}, "q111": {"answer": "Prilocaine HCl", "points": 1}, "q112": {"answer": "Bupivacaine HCl", "points": 1}, "q113": {"answer": "Dibucaine HCl", "points": 1}, "q114": {"answer": "Tetracaine HCl", "points": 1}, "q115": {"answer": "Anticonvulsants / Antiseizure / Antiepileptic Drugs", "points": 1}, "q116": {"answer": "Epilepsy", "points": 1}, "q117": {"answer": "Fever, head trauma, hypoglycemia", "points": 1}, "q118": {"answer": "Phenytoin", "points": 1}, "q119": {"answer": "Phenytoin", "points": 1}, "q120": {"answer": "Phenytoin", "points": 1}, "q121": {"answer": "Phenytoin", "points": 1}, "q122": {"answer": "Phenytoin", "points": 1}, "q123": {"answer": "Lamotrigine (Lamictal)", "points": 1}, "q124": {"answer": "Carbamazepine (Tegretol)", "points": 1}, "q125": {"answer": "Topiramate (Topamax)", "points": 1}, "q126": {"answer": "Phenobarbital", "points": 1}, "q127": {"answer": "Clonazepam", "points": 1}, "q128": {"answer": "Diazepam", "points": 1}, "q129": {"answer": "Lorazepam", "points": 1}, "q130": {"answer": "Oxcarbazepine", "points": 1}, "q131": {"answer": "Ethosuximide", "points": 1}, "q132": {"answer": "Valproic Acid", "points": 1}, "q133": {"answer": "Acetazolamide", "points": 1}, "q134": {"answer": "Tiagabine", "points": 1}, "q135": {"answer": "Topiramate", "points": 1}, "q136": {"answer": "Pregabalin", "points": 1}, "q137": {"answer": "Felbamate", "points": 1}};
+function normalize(s){return String(s||'').trim().toLowerCase()}
+function grade(e){
+  e.preventDefault();
+  let totalPoints = 0, earned = 0;
+  const details = [];
+  for(const id in answers){
+    const input = document.getElementById('input_' + id).value;
+    const correct = answers[id].answer;
+    const pts = Number(answers[id].points||1);
+    totalPoints += pts;
+    const correctNorm = normalize(correct);
+    const inputNorm = normalize(input);
+    const isCorrect = inputNorm === correctNorm;
+    if(isCorrect) earned += pts;
+    const fb = document.getElementById('fb_' + id);
+    fb.innerHTML = isCorrect ? `<span class='correct'>Correct</span> — ${pts} pt(s)` : `<span class='incorrect'>Incorrect</span> — Correct: <strong>${correct}</strong>`;
+    details.push({id, question: document.querySelector('#'+id+' label').innerText, input, correct, pts, isCorrect});
+  }
+  const pct = (earned/totalPoints*100).toFixed(1);
+  const resDiv = document.getElementById('results');
+  resDiv.style.display = 'block';
+  resDiv.innerHTML = `<strong>Score: ${earned}/${totalPoints} points (${pct}%)</strong><br><br>` + details.map(d=>`<div style='margin-bottom:6px'><strong>${d.question}</strong><br>Your answer: ${d.input||'<em>(empty)</em>'}<br>${d.isCorrect?'<span class=\'correct\'>Correct</span>':'<span class=\'incorrect\'>Incorrect</span>'} — Correct answer: <strong>${d.correct}</strong></div>`).join('');
+  window.scrollTo({top:document.getElementById('results').offsetTop, behavior:'smooth'});
+}
+function resetForm(){
+  document.getElementById('quizForm').reset();
+  document.getElementById('results').style.display='none';
+  for(const id in answers){ document.getElementById('fb_'+id).innerHTML=''; }
+}
+</script>
+</body>
+</html>
